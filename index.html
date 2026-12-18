@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SSC Current Affairs Quiz — November 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3746d4">
+<meta name="description" content="SSC current affairs practice quiz that works offline.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CA Quiz">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Source+Serif+4:wght@500;600;700&display=swap">
+<style>
+:root {
+  --brand: #3746d4;
+  --bg: #f4f5fb;
+  --sf: #ffffff;
+  --ink: #141835;
+  --mute: #5c6285;
+  --line: #dfe1f0;
+  --ac: #3746d4;
+  --ac-2: #6c5ce7;
+  --acx: #ffffff;
+  --tint: #eceeff;
+  --ok: #0e7c4d;
+  --okb: #e2f5ec;
+  --bad: #c02a22;
+  --badb: #fce7e5;
+  --warn: #b45309;
+  --warnb: #fef3c7;
+  --shadow: 0 4px 20px rgba(20, 24, 53, 0.06);
+  --shadow-lg: 0 12px 32px rgba(55, 70, 212, 0.16);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c0f20;
+    --sf: #151933;
+    --ink: #eef0fb;
+    --mute: #9aa2cc;
+    --line: #282f57;
+    --ac: #8b9aff;
+    --ac-2: #a29bfe;
+    --acx: #0c0f20;
+    --tint: #1f254a;
+    --ok: #58d69c;
+    --okb: #103224;
+    --bad: #ff8a82;
+    --badb: #3d1d1c;
+    --warn: #fbbf24;
+    --warnb: #3a2a0a;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c0f20;
+  --sf: #151933;
+  --ink: #eef0fb;
+  --mute: #9aa2cc;
+  --line: #282f57;
+  --ac: #8b9aff;
+  --ac-2: #a29bfe;
+  --acx: #0c0f20;
+  --tint: #1f254a;
+  --ok: #58d69c;
+  --okb: #103224;
+  --bad: #ff8a82;
+  --badb: #3d1d1c;
+  --warn: #fbbf24;
+  --warnb: #3a2a0a;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); background: var(--brand); overscroll-behavior-y: none; }
+/* Core brand colour paints the status-bar strip, the overscroll bounce and the home-indicator area */
+body::before {
+  content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px);
+  background: var(--brand); z-index: 60; pointer-events: none;
+}
+body {
+  min-height: 100vh; min-height: 100dvh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 Figtree, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 680px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top, 0px)) 16px 120px; }
+h1 { font: 800 1.6rem/1.15 Figtree, sans-serif; letter-spacing: -0.02em; margin: 0 0 4px; }
+h2 { font: 700 0.95rem/1.3 Figtree, sans-serif; margin: 22px 0 10px; color: var(--mute); text-transform: uppercase; letter-spacing: 0.06em; }
+.sub { color: var(--mute); margin: 0 0 14px; font-size: 0.92rem; }
+button { font-family: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--ac); outline-offset: 2px; }
+
+/* Hero Banner */
+.hero-card {
+  background: linear-gradient(135deg, #2d3ac9 0%, #5b4ce0 60%, #7c3aed 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 20px 20px 18px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.hero-card h1 { color: #fff; font-size: 1.55rem; margin-bottom: 4px; }
+.hero-card p { color: rgba(255,255,255,0.85); margin: 0 0 14px; font-size: 0.9rem; }
+.streak-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.18); backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.28);
+  padding: 5px 12px; border-radius: 99px; font-weight: 700; font-size: 0.82rem; color: #fff;
+}
+.hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.hbtn {
+  border: 0; border-radius: 12px; padding: 9px 15px; font-weight: 700; font-size: 0.88rem;
+  background: #fff; color: #2d3ac9;
+}
+.hbtn.ghost {
+  background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28);
+}
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.16); color: #fff; font-size: 1.05rem; display: grid; place-items: center; flex: none;
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px;
+}
+.stat-box {
+  background: var(--sf); border: 1px solid var(--line); border-radius: 16px;
+  padding: 12px 10px; text-align: center; box-shadow: var(--shadow);
+}
+.stat-box b { display: block; font-size: 1.25rem; line-height: 1.15; color: var(--ac); }
+.stat-box span { font-size: 0.72rem; color: var(--mute); font-weight: 600; }
+
+/* Month Card */
+.mc {
+  display: grid; grid-template-columns: 58px 1fr auto; gap: 10px 14px; align-items: center;
+  width: 100%; text-align: left; background: var(--sf); border: 1px solid var(--line);
+  border-radius: 20px; padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow);
+  transition: transform 0.12s, border-color 0.15s;
+}
+.mc:hover { border-color: var(--ac); }
+.mc:active { transform: scale(0.99); }
+.stub {
+  width: 58px; height: 58px; border-radius: 16px;
+  background: linear-gradient(135deg, var(--tint), rgba(108, 92, 231, 0.16));
+  color: var(--ac); display: grid; place-items: center; font-weight: 800; font-size: 1rem;
+}
+.mt b { display: block; font-size: 1.08rem; }
+.mt small { color: var(--mute); font-size: 0.82rem; }
+.badge {
+  font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 99px;
+  background: var(--tint); color: var(--ac); white-space: nowrap;
+}
+.badge.done { background: var(--okb); color: var(--ok); }
+.badge.prog { background: var(--warnb); color: var(--warn); }
+.prog-wrap { grid-column: 1 / 4; }
+.prog-meta { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--mute); margin-bottom: 5px; font-weight: 600; }
+.bar { flex: 1; height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--ac), var(--ac-2)); border-radius: 99px; transition: width 0.3s ease; }
+
+/* Setup Screen */
+.back {
+  background: none; border: 0; padding: 6px 0; margin: 0 0 8px; font-weight: 700;
+  font-size: 0.92rem; color: var(--ac); display: inline-flex; align-items: center; gap: 4px;
+}
+.setup-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.sm-btn {
+  border: 1.5px solid var(--line); background: var(--sf); border-radius: 12px;
+  padding: 7px 12px; font-size: 0.82rem; font-weight: 700; color: var(--ac);
+}
+.topic-card {
+  background: var(--sf); border: 1px solid var(--line); border-radius: 18px;
+  padding: 14px; box-shadow: var(--shadow);
+}
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  min-height: 38px; padding: 0 13px; border: 1.5px solid var(--line); background: var(--sf);
+  border-radius: 99px; font-size: 0.86rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
+  transition: all 0.12s;
+}
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.chip .ct {
+  background: var(--bg); color: var(--mute); font-size: 0.75rem; padding: 1px 7px; border-radius: 99px; font-weight: 700;
+}
+.chip[aria-pressed="true"] {
+  background: var(--ac); border-color: var(--ac); color: var(--acx);
+}
+.chip[aria-pressed="true"] .dot { background: #fff !important; }
+.chip[aria-pressed="true"] .ct { background: rgba(255,255,255,0.22); color: var(--acx); }
+
+.seg { display: flex; gap: 10px; }
+.seg button {
+  flex: 1; text-align: left; padding: 13px 14px; border: 1.5px solid var(--line);
+  background: var(--sf); border-radius: 16px; font-weight: 700; font-size: 0.96rem;
+  box-shadow: var(--shadow);
+}
+.seg small { display: block; font-weight: 400; color: var(--mute); font-size: 0.78rem; line-height: 1.3; margin-top: 3px; }
+.seg button[aria-pressed="true"] { border-color: var(--ac); background: var(--tint); }
+
+/* Dock */
+.dock {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to bottom, var(--bg) calc(100% - env(safe-area-inset-bottom, 0px)), var(--brand) 0);
+  border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 20;
+}
+.dk { max-width: 680px; margin: 0 auto; display: flex; gap: 10px; }
+.btn {
+  min-height: 50px; padding: 0 18px; border: 0; border-radius: 14px;
+  background: linear-gradient(135deg, var(--ac), var(--ac-2)); color: var(--acx);
+  font-weight: 700; font-size: 0.98rem; width: 100%; box-shadow: 0 4px 14px rgba(55,70,212,0.25);
+}
+.dk .btn { flex: 1; }
+.dk .btn.w2 { flex: 2; }
+.btn.alt { background: var(--sf); color: var(--ac); border: 1.5px solid var(--ac); box-shadow: none; }
+.btn:disabled { opacity: 0.4; cursor: default; box-shadow: none; }
+
+/* Quiz Header & Card */
+.qh {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg);
+  display: flex; align-items: center; gap: 10px; margin: -18px -16px 14px; padding: 12px 16px;
+}
+.x {
+  width: 38px; height: 38px; border-radius: 12px; border: 1.5px solid var(--line);
+  background: var(--sf); font-size: 1rem; flex: none;
+}
+.cnt { font-weight: 700; font-size: 0.86rem; color: var(--mute); min-width: 44px; text-align: right; }
+.q-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tp {
+  display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.78rem;
+  padding: 4px 11px; border-radius: 99px; background: var(--tint); color: var(--ac);
+}
+.live-streak {
+  font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 99px;
+  background: var(--warnb); color: var(--warn);
+}
+.q-card {
+  background: var(--sf); border: 1px solid var(--line); border-radius: 20px;
+  padding: 18px; margin: 12px 0 14px; box-shadow: var(--shadow);
+}
+.q { font: 600 1.18rem/1.55 "Source Serif 4", Georgia, serif; margin: 0; }
+.opt {
+  display: flex; gap: 12px; align-items: center; width: 100%; min-height: 56px; text-align: left;
+  background: var(--sf); border: 1.5px solid var(--line); border-radius: 16px;
+  padding: 10px 14px; margin-bottom: 9px; font-size: 0.96rem; transition: all 0.12s;
+}
+.opt:hover:not(:disabled) { border-color: var(--ac); }
+.bub {
+  flex: none; width: 32px; height: 32px; border: 2px solid var(--mute); border-radius: 50%;
+  display: grid; place-items: center; font-size: 0.8rem; font-weight: 800; color: var(--mute);
+}
+.opt.sel { border-color: var(--ac); background: var(--tint); }
+.opt.sel .bub { background: var(--ac); border-color: var(--ac); color: var(--acx); }
+.opt.ok { border-color: var(--ok); background: var(--okb); }
+.opt.ok .bub { background: var(--ok); border-color: var(--ok); color: #fff; }
+.opt.no { border-color: var(--bad); background: var(--badb); }
+.opt.no .bub { background: var(--bad); border-color: var(--bad); color: #fff; }
+
+.fb {
+  padding: 13px 15px; border-radius: 14px; background: var(--sf); border: 1px solid var(--line);
+  border-left: 5px solid var(--ac); margin: 6px 0 10px; font-size: 0.93rem;
+}
+.fb.good { border-left-color: var(--ok); }
+.fb.bad { border-left-color: var(--bad); }
+.g { color: var(--ok); }
+.r { color: var(--bad); }
+
+/* Static GK Capsule */
+.gk-box {
+  margin-top: 10px; background: var(--tint); border: 1px solid var(--line);
+  border-radius: 12px; padding: 10px 12px; font-size: 0.84rem; line-height: 1.45;
+}
+.gk-box b { color: var(--ac); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; display: block; margin-bottom: 3px; }
+details.gk-det { margin-top: 8px; }
+details.gk-det summary {
+  cursor: pointer; font-weight: 700; font-size: 0.82rem; color: var(--ac); list-style: none;
+}
+details.gk-det summary::-webkit-details-marker { display: none; }
+details.gk-det[open] .gk-box { margin-top: 6px; }
+
+.warn-card {
+  background: var(--sf); border: 1.5px solid var(--bad); border-radius: 16px;
+  padding: 14px; margin-bottom: 14px;
+}
+.warn-card .row { margin-top: 10px; flex-wrap: nowrap; }
+
+/* Results */
+.res-hero {
+  background: var(--sf); border: 1px solid var(--line); border-radius: 22px;
+  padding: 18px; display: flex; align-items: center; gap: 18px; box-shadow: var(--shadow); margin-bottom: 12px;
+}
+.ring { width: 112px; height: 112px; flex: none; }
+.ring circle { fill: none; stroke-width: 10; }
+.rt { stroke: var(--line); }
+.rf { stroke: var(--ac); stroke-linecap: round; transition: stroke-dashoffset 0.6s ease; }
+.ring text { font: 800 24px Figtree, sans-serif; fill: var(--ink); }
+.sc { font: 800 2.2rem/1 Figtree, sans-serif; }
+.sc small { font-size: 1.05rem; color: var(--mute); font-weight: 600; }
+.ssc-est {
+  margin-top: 6px; display: inline-block; background: var(--tint); color: var(--ac);
+  font-weight: 700; font-size: 0.8rem; padding: 3px 10px; border-radius: 99px;
+}
+.tri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.tri div {
+  background: var(--sf); border: 1px solid var(--line); border-radius: 14px;
+  padding: 10px 12px; font-size: 0.8rem; color: var(--mute); text-align: center;
+}
+.tri b { display: block; font-size: 1.35rem; color: var(--ink); }
+.tri .g b { color: var(--ok); }
+.tri .r b { color: var(--bad); }
+
+.tb { display: flex; align-items: center; gap: 10px; margin: 9px 0; font-size: 0.88rem; }
+.tb span { flex: 0 0 112px; font-weight: 600; }
+.tb .bar { height: 9px; }
+.tb b { width: 44px; text-align: right; font-size: 0.84rem; }
+
+.acts { display: grid; gap: 10px; margin: 18px 0 8px; }
+.lk { display: flex; gap: 10px; }
+.lk .back { flex: 1; justify-content: center; margin: 0; }
+
+.rv {
+  background: var(--sf); border: 1px solid var(--line); border-left: 5px solid var(--mute);
+  border-radius: 14px; padding: 13px 14px; margin-top: 10px; font-size: 0.91rem;
+}
+.rv.ok { border-left-color: var(--ok); }
+.rv.no { border-left-color: var(--bad); }
+.rv p { margin: 4px 0; }
+.rv .tag { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.rv.ok .tag { color: var(--ok); }
+.rv.no .tag { color: var(--bad); }
+.ex { color: var(--mute); font-size: 0.86rem; }
+
+.kbd-hint { font-size: 0.76rem; color: var(--mute); text-align: center; margin-top: 8px; }
+
+/* Modal */
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(12, 15, 32, 0.55); z-index: 50;
+  display: grid; place-items: center; padding: 16px;
+}
+.modal {
+  background: var(--sf); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 20px; max-width: 560px; width: 100%; max-height: 82vh; overflow-y: auto;
+  padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.modal-head h3 { margin: 0; font-size: 1.1rem; }
+.ff-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.ff-table th, .ff-table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+.ff-table th { color: var(--mute); font-size: 0.76rem; text-transform: uppercase; }
+
+/* Confetti */
+.confetti { position: fixed; top: -12px; width: 9px; height: 9px; border-radius: 2px; z-index: 99; pointer-events: none; animation: fall 2.2s linear forwards; }
+@keyframes fall { to { transform: translateY(105vh) rotate(540deg); opacity: 0.2; } }
+
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .res-hero { flex-direction: column; align-items: flex-start; }
+  .tb span { flex-basis: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const TOPIC_COLORS = {
+  "Days": "#e11d48",
+  "Appointments": "#2563eb",
+  "Awards": "#d97706",
+  "Defence": "#475569",
+  "Science": "#0891b2",
+  "Environment": "#059669",
+  "International": "#7c3aed",
+  "Reports": "#ea580c",
+  "Sports": "#16a34a",
+  "Schemes": "#9333ea",
+  "Polity": "#b91c1c",
+  "Books": "#0d9488",
+  "Static GK": "#4f46e5",
+  "States": "#0284c7",
+  "Economy": "#b45309",
+  "Personalities": "#be185d"
+};
+
+const FULL_FORMS = [
+  ["VISTAR", "Viksit Bharat Initiative for Statistical Transformation, Analytics & Research", "MoSPI; 8th Economic Census"],
+  ["BESS / VGF", "Battery Energy Storage Systems / Viability Gap Funding", "₹14,500 cr; 92 GWh target"],
+  ["ASW-SWC", "Anti-Submarine Warfare Shallow Water Craft", "INS Amini (GRSE Kolkata)"],
+  ["MCR2030", "Making Cities Resilient 2030", "GIFT City (UNDRR)"],
+  ["PMMSY", "Pradhan Mantri Matsya Sampada Yojana", "Soreng, Sikkim (Organic Cluster)"],
+  ["CCPI", "Climate Change Performance Index", "India ranked 28th (2027)"],
+  ["MINURSO", "UN Mission for the Referendum in Western Sahara", "Ended after 35 years"],
+  ["BOB-NOR", "Bay of Bengal Network of Ocean Researchers for Fisheries", "India, SL, BD, Maldives"],
+  ["AMASR Act", "Ancient Monuments and Archaeological Sites and Remains Act, 1958", "Ranivas Mound, Bihar"],
+  ["DCR", "Domestic Content Requirement", "40% min for BESS projects"],
+  ["DGFT", "Directorate General of Foreign Trade", "Li-ion Black Mass export ban"],
+  ["PANI", "Port Alternative Network for Islands", "8 Andaman islands undersea cable"],
+  ["IWAI", "Inland Waterways Authority of India", "Namo Yamuna electric cruise"],
+  ["NACO", "National AIDS Control Organisation", "Varanasi 'Surakshit' rank"],
+  ["CIBRC", "Central Insecticides Board & Registration Committee", "Pioxaniliprole approval"],
+  ["AERB", "Atomic Energy Regulatory Board", "RAPP-8 PHWR clearance"],
+  ["NIHSAD", "National Institute of High Security Animal Diseases", "H5N1 chicken vaccine (Bhopal)"],
+  ["ICJ", "International Court of Justice", "Myanmar Rohingya verdict"],
+  ["SCO", "Shanghai Cooperation Organisation", "1st Civilisational Dialogue (Delhi)"],
+  ["ISA", "International Solar Alliance", "Bahamas 116th member"]
+];
+
+const MAGS = [{
+  id: "2026-11",
+  title: "November 2026",
+  src: "Parcham Classes Monthly CA Magazine (121 Exam-Proof SSC MCQs)",
+  qs: [
+    // --- ORIGINAL 41 QUESTIONS ---
+    ["Days","11 November is observed as National Education Day to honour whom?",["Maulana Abul Kalam Azad","Dr. S. Radhakrishnan","Jawaharlal Nehru","Zakir Husain"],0,"Azad was India’s first Education Minister (1947–58). Declared in 2008.","Born 11 Nov 1888 in Mecca • Journals: Al-Hilal (1912), Al-Balagh • Youngest INC President (1923) • Bharat Ratna (1992, posthumous)."],
+    ["Days","National Legal Services Day (9 Nov) marks the implementation of which Act?",["Legal Services Authorities Act, 1987","Protection of Human Rights Act, 1993","Consumer Protection Act, 1986","Right to Education Act, 2009"],0,"Came into effect on 9 Nov 1995. NALSA is headed by the CJI.","Article 39A (42nd Amendment, 1976): free legal aid • 3-tier: NALSA (CJI), SLSA (HC CJ), DLSA (District Judge)."],
+    ["Days","Public Service Broadcasting Day (12 Nov) marks whose only visit to All India Radio, Delhi in 1947?",["Mahatma Gandhi","Jawaharlal Nehru","Sardar Patel","B. R. Ambedkar"],0,"Gandhi addressed partition-displaced people at Kurukshetra. Declared in 2000.","Declared by Sushma Swaraj (Union I&B Minister) in 2000 • Marks 12 Nov 1947 broadcast."],
+    ["Days","Where were the sixth national Janjatiya Gaurav Divas celebrations (15 Nov 2026) hosted?",["Gadchiroli, Maharashtra","Ranchi, Jharkhand","Dumka, Jharkhand","Jabalpur, Madhya Pradesh"],0,"15 Nov is Birsa Munda’s birth anniversary; declared in 2021.","Revered as Dharti Aaba • Jharkhand Foundation Day also 15 Nov (carved out of Bihar in 2000)."],
+    ["Days","Birsa Munda led which tribal movement, also called the ‘Great Tumult’?",["Ulgulan","Santhal Hul","Kol Rebellion","Tana Bhagat Movement"],0,"Led to the Chhotanagpur Tenancy Act, 1908. Birsa died in captivity in 1900.","Chhotanagpur Tenancy Act (1908) banned tribal land transfer to non-tribals & abolished Veth Bigari (forced labour)."],
+    ["Days","National Cancer Awareness Day (7 Nov) coincides with the birth anniversary of?",["Marie Curie","Florence Nightingale","Louis Pasteur","Rosalind Franklin"],0,"Marie Curie was born 7 Nov 1867; her work on radioactivity advanced cancer treatment.","Observed since 2014 • Marie Curie: 2 Nobel Prizes (Physics 1903, Chemistry 1911)."],
+    ["Days","Which is the smallest biosphere reserve of India, located in Meghalaya?",["Nokrek","Nilgiri","Manas","Dihang-Dibang"],0,"Nokrek covers 820 sq km. Nilgiri (1986) was first; Cold Desert (HP) latest UNESCO addition (2025).","India: 18 Biosphere Reserves (13 UNESCO MAB recognised) • Funding: 60:40 (90:10 NE & Himalayan states)."],
+    ["Appointments","Who was elected unopposed for a second term as ICC chairman?",["Jay Shah","Sourav Ganguly","Greg Barclay","Roger Binny"],0,"Decision came at the ICC board meetings in Bali. Shah earlier headed the ACC.","ICC HQ: Dubai, UAE • Founded: 1909 • Jay Shah was also youngest ACC President."],
+    ["Appointments","Who was backed by EU leaders as the next President of the European Central Bank?",["Pablo Hernández de Cos","Christine Lagarde","Mario Draghi","Klaas Knot"],0,"From Spain; succeeds Christine Lagarde.","ECB HQ: Frankfurt, Germany • Manages the Eurozone monetary policy."],
+    ["Appointments","Who became Bulgaria’s first elected female head of state?",["Iliana Iotova","Rumen Radev","Zhelyu Zhelev","Maya Kocijancic"],0,"Iotova had been acting president since January 2026.","Bulgaria — Capital: Sofia • Currency: Euro (EUR)."],
+    ["Appointments","Who took charge as Chairperson of the National Sports Board (NSB)?",["Devesh Chaturvedi","Anurag Thakur","Mansukh Mandaviya","Pushpendra Garg"],0,"NSB is India’s apex authority for recognising National Sports Bodies.","Ensures governance, financial & ethical compliance of National Sports Bodies."],
+    ["Appointments","The IBBI, now headed by Rahul Madan, was established in which year?",["2016","2014","2019","2008"],0,"Established on 1 Oct 2016 under the Insolvency and Bankruptcy Code, 2016.","HQ: New Delhi • Succeeded Ravi Mital (retired Sept 2026)."],
+    ["Appointments","Who was reinstated as Nvidia’s president and CEO on 23 Nov 2026?",["Jensen Huang","Colette Kress","Lisa Su","Satya Nadella"],0,"Colette Kress served as interim CEO after Huang resigned 11 days earlier.","Nvidia HQ: Santa Clara, California, USA."],
+    ["Awards","Who won the Booker Prize 2026, becoming its oldest-ever winner at age 81?",["M John Harrison","Douglas Stuart","Marlon James","Elizabeth Strout"],0,"Novel: The End of Everything. Prize: £50,000 + Iris trophy.","Founded 1969 (UK) • 2025 winner: David Szalay (Flesh) • Must be original English work published in UK/Ireland."],
+    ["Awards","Where was the Earthshot Prize 2026 ceremony held, for the first time in India?",["Mumbai","Delhi","Bengaluru","Kolkata"],0,"Founded in 2020 by Prince William; five winners get £1 million each.","5 Earthshots: Protect Nature, Clean Air, Revive Oceans, Waste-Free World, Fix Climate."],
+    ["Awards","Which company won the ‘Fix Our Climate’ Earthshot Prize 2026?",["Ørsted (Denmark)","Mahindra Last Mile Mobility","PFAS-Free France","Niue Ocean Wide Trust"],0,"Cut direct emissions >98% via offshore wind.","Other 2026 winners: Mahindra (Clean Air), Bhutan (Protect Nature), Niue (Oceans), PFAS-Free France (Waste-Free)."],
+    ["Awards","Which film won the Golden Peacock for Best Film at the 57th IFFI (Goa)?",["Aquí","Visitation","Kantara","Prisoner 951"],0,"Directed by Tiago Guedes; prize ₹51 lakh.","57th IFFI Theme: Stories Without Borders • Best Director: Volker Schlöndorff (Visitation) • Best Actor: Rishab Shetty (Kantara)."],
+    ["Awards","Which two cities were named in the Super Swachh League in Swachh Survekshan 2025-26?",["Navi Mumbai and Surat","Indore and Bhopal","Ahmedabad and Pune","Mysuru and Chandigarh"],0,"10th edition, organised by MoHUA under SBM-U. Coastal towns: Puri & Alappuzha.","Launched 2016 • World's largest urban cleanliness survey (4,751+ cities)."],
+    ["Awards","Which state police became the 17th force to receive the President’s Police Colour?",["Arunachal Pradesh Police","Uttarakhand Police","Chandigarh Police","Assam Police"],0,"Uttarakhand was 16th; Chandigarh Police received it on its 60th Raising Day (1 Nov 2026).","Also called Rashtrapati ka Nishaan • Indian Navy was 1st Armed Force to receive it (27 May 1951)."],
+    ["Awards","Which Indian NGO became the first civil society organisation from India to win the Kochon Prize 2026?",["REACH","Pratham","CRY","Smile Foundation"],0,"Recognises contributions to fighting tuberculosis (TB).","REACH: Resource group for Education & Advocacy for Community Health • By Kochon Foundation & Stop TB Partnership."],
+    ["Defence","MITRA SHAKTI 2026 is a joint military exercise between India and which country?",["Sri Lanka","Nepal","Malaysia","Maldives"],0,"12th edition at Maduru Oya, Sri Lanka; counter-terrorism under UN mandate.","Alternates annually between India and Sri Lanka."],
+    ["Defence","Tiger Triumph 2026 is a tri-service HADR exercise with which country? Where was it held?",["USA, Visakhapatnam","Japan, Kochi","Australia, Goa","France, Mumbai"],0,"5th edition; NDRF participated for the first time.","HADR: Humanitarian Assistance and Disaster Relief."],
+    ["Defence","Exercise Harimau Shakti is held between India and which country?",["Malaysia","Indonesia","Thailand","Vietnam"],0,"Held annually since 2012; 2026 edition ran 18–30 Nov.","5th iteration (2025) was held at Mahajan Field Firing Range, Rajasthan."],
+    ["Defence","INS Sahyadri went to Yokosuka, Japan for which multilateral naval exercise?",["MALABAR 2026","JIMEX 2026","AUSINDEX 2026","SIMBEX 2026"],0,"Began in 1992 (India–US); Japan joined 2015; Australia joined 2020.","INS Sahyadri is an indigenous Shivalik-class stealth frigate."],
+    ["Science","Which payload on Aditya-L1 observed a CME’s 3D structure in a study by IIA?",["VELC","SUIT","ASPEX","HEL1OS"],0,"Visible Emission Line Coronagraph (primary payload).","Aditya-L1: launched Sept 2023 • 7 payloads • Sun–Earth L1 Lagrange point."],
+    ["Science","PSLV-N1, targeted for launch in Q1 2027, is notable for being India’s first:",["Industry-manufactured PSLV","Reusable launch vehicle","Cryogenic PSLV","Human-rated rocket"],0,"Built by HAL–L&T consortium under ₹860 cr NSIL contract; carries EOS-10.","Payload capacity: 1,750 kg to SSPO; 1,425 kg to GTO."],
+    ["Science","Skyroot’s Vikram-1 made its maiden orbital flight in July 2026 from:",["Sriharikota","Kulasekarapattinam","Thumba","Balasore"],0,"Hyderabad-based private space company.","Launched 18 July 2026 from SDSC Sriharikota."],
+    ["Science","China’s Shenzhou-24 carried which first foreign astronaut to Tiangong?",["Muhammad Zeeshan Ali (Pakistan)","Rakesh Sharma (India)","Sultan Al Neyadi (UAE)","Hazza Al Mansouri (UAE)"],0,"Also first Pakistani in space. Commander: Tang Hongbo.","Launched 25 Nov 2026 from Jiuquan Satellite Launch Center."],
+    ["Environment","COP31 (Nov 2026) is being held in which city?",["Antalya, Türkiye","Belém, Brazil","Baku, Azerbaijan","Dubai, UAE"],0,"First UN climate summit since US withdrew from Paris Agreement.","COP30 was in Belém, Brazil (Global Mutirão package)."],
+    ["Environment","India’s third NDC (2031–35) targets reducing emission intensity of GDP by how much below 2005 levels by 2035?",["47%","45%","55%","33%"],0,"Also targets 60% non-fossil installed capacity by 2035.","Carbon sink target: 3.5–4.0 billion tonnes CO₂ eq."],
+    ["Environment","The black-necked crane, whose Ladakh count rose to 108, is Ladakh’s:",["State bird","State animal","State flower","State tree"],0,"Scientific name: Grus nigricollis.","IUCN: Near Threatened • CITES Appendix I • WPA 1972 Schedule I."],
+    ["International","The 49th ASEAN Summit (Nov 2026) was hosted by which country, handing the chair to Singapore for 2027?",["Philippines","Indonesia","Malaysia","Thailand"],0,"Manila, 15–17 Nov, under President Marcos Jr.","Theme: Navigating Our Future, Together • ASEAN HQ: Jakarta."],
+    ["International","The Quad Summit in Manila is the first Quad summit hosted in:",["A non-Quad country","India","Japan","Australia"],0,"First formal joint Quad military exercise announced for 2027.","Quad (India, US, Japan, Australia) traces origin to 2004 tsunami relief."],
+    ["International","The San Francisco Declaration, signed by India, is linked to which US-led initiative?",["Pax Silica","I2U2","IPEF","Blue Dot Network"],0,"Securing AI infrastructure & supply chains; 10 signatory nations.","Launched Dec 2025."],
+    ["Reports","India’s rank in the Climate Change Performance Index (CCPI) 2027 is:",["28th","10th","23rd","35th"],0,"Down from 23rd (2026) and 10th (2025).","Published annually since 2005 by Germanwatch & NewClimate Institute."],
+    ["Reports","In CCPI 2027, which country was ranked highest (4th), as the top three ranks stayed vacant?",["Denmark","Sweden","Norway","UK"],0,"Denmark retained top spot for 6th consecutive year.","UK (7th) is the only G20 country rated 'High'."],
+    ["Reports","Which is India’s highest-ranked institution in QS Asia University Rankings 2027?",["IIT Delhi (66th)","IISc Bangalore","IIT Bombay","IIT Madras"],0,"IISc dropped from 64th to 79th. Top: University of Hong Kong.","India has 325 universities ranked (2nd highest after China)."],
+    ["Sports","India won 10 medals (2G, 3S, 5B) at the 2026 Youth Olympics held in:",["Dakar, Senegal","Buenos Aires, Argentina","Lausanne, Switzerland","Brisbane, Australia"],0,"India’s best remains 13 medals at Buenos Aires 2018.","Both gold medals in 2026 came in boxing."],
+    ["Sports","The 8th Khelo India Youth Games 2026 will be held in which state?",["Telangana","Odisha","Bihar","Tamil Nadu"],0,"Mascot: Neelamani. Softball debuts as a competitive discipline.","Khelo India aims to revive grassroots sports culture."],
+    ["Sports","Mohammed Shami retired from Test cricket with how many wickets from 64 Tests?",["229","210","256","187"],0,"Debuted against West Indies at Eden Gardens on 6 Nov 2013.","Key member of India's 2023 ODI World Cup campaign."],
+    ["Sports","The inaugural BIMSTEC Under-23 Athletics Championships were held at which venue?",["Kalinga Stadium, Bhubaneswar","JLN Stadium, Delhi","Sports Hub, Guwahati","Salt Lake Stadium, Kolkata"],0,"India topped the medal table with 47 medals (22 gold).","BIMSTEC: Bay of Bengal Initiative for Multi-Sectoral Technical & Economic Cooperation (HQ: Dhaka)."],
+
+    // --- 40 NEW HIGH-YIELD SSC QUESTIONS (FULL FORMS + RECENT TRENDS) ---
+    ["Schemes","What does VISTAR stand for in the new statistical overhaul scheme approved by the Union Cabinet for FY 2026–27 to FY 2030–31?",["Viksit Bharat Initiative for Statistical Transformation, Analytics & Research","Virtual Indian System for Technology, Analytics & Research","Vigorous Initiative for Statistical Tracking and Regional Analysis","Viksit India Scheme for Transparent Accounts & Reporting"],0,"Nodal Ministry: MoSPI (Ministry of Statistics and Programme Implementation).","Includes 8th Economic Census (EC) & 59 surveys during the 16th Finance Commission cycle."],
+    ["Schemes","What is the full form of VGF in the ₹14,500 crore scheme approved for 92 GWh Grid-Scale Energy Storage Systems?",["Viability Gap Funding","Venture Growth Fund","Variable Grid Financing","Voltage Grid Facility"],0,"Period: FY 2026–27 to 2030–31.","Covers BESS (min 40% DCR — Domestic Content Requirement) & PSP (Pumped Storage Projects)."],
+    ["Schemes","In the newly approved CAPEX Support Scheme for Critical Mineral Processing (₹2,814 crore), what does CAPEX stand for?",["Capital Expenditure","Critical Allocation of Public Exports","Central Asset Production Exchange","Capacity Expansion Index"],0,"Nodal Ministry: Ministry of Mines.","Supports 2 Lithium (min 30 kt each) & 2 Nickel (min 50 kt each) plants with 30% capital subsidy."],
+    ["Schemes","What is the full form of SHATAYU, the centralized geriatric care caregiver directory launched by MoSJE?",["Senior Holistic Care Assistance and Training for Your Utility","Senior Health & Assisted Treatment for Ageing Youth & Upliftment","Social Health Aid & Training for All Your Utilities","Smart Holistic Care Access & Technology for Ageing Units"],0,"Launched May 2026 by Department of Social Justice and Empowerment.","Lists 30,151 trained caregivers across States/UTs."],
+    ["Schemes","What does SAMAVESH stand for in the unified digital gateway launched by the Ministry of Social Justice & Empowerment?",["Single Access Mechanism for All Verticals of Empowerment & Social Harmony","Social Assistance Mechanism for All Villages & Empowered Societies","Systematic Access Module for Aiding Vulnerable & Elderly Sections","Smart Application for Monitoring All Verticals of Social Harmony"],0,"Features 'Samajik Sahayak', an AI chatbot in 22+ regional languages.","Integrated with BHASHINI; launched alongside revamped e-Anudaan portal."],
+    ["Schemes","What is the full form of NCG VISHWAS, an AI-enabled cancer patient education initiative?",["National Cancer Grid – Videos to Support Health, Wellness, Awareness and Self-care","National Cancer Group – Virtual Information System for Health & Wellness Support","National Clinical Grid – Visual Initiative for Screening, Health & Awareness","National Cancer Guide – Video Interface for Self-help & Wellness"],0,"Covers breast, cervical & oral cancers.","Available in Hindi, Marathi, Tamil & English."],
+    ["Schemes","Under PM SVANidhi (restructured till March 2030), what is the enhanced credit limit of the UPI-linked RuPay Credit Card after repaying the 2nd loan?",["₹30,000","₹20,000","₹50,000","₹15,000"],0,"Progressive loans: ₹15,000, ₹25,000 & ₹50,000.","Nodal Ministry: MoHUA • Outlay: ₹7,332 cr."],
+    ["Schemes","The Stand-Up India Scheme (extended till March 31, 2031) provides composite loans between what range for SC/ST and women greenfield entrepreneurs?",["₹10 lakh to ₹1 crore","₹5 lakh to ₹50 lakh","₹10 lakh to ₹2 crore","₹1 lakh to ₹25 lakh"],0,"Launched April 5, 2016; administered by DFS, Ministry of Finance.","85% credit guarantee coverage • 51% stake required for non-individual enterprises."],
+    ["Schemes","What does NBS stand for in the subsidy approved for Rabi 2026–27 on Phosphatic and Potassic (P&K) fertilizers?",["Nutrient Based Subsidy","National Bio-fertilizer Scheme","Nitrogen Balanced Support","National Bharat Subsidy"],0,"In force since 01.04.2010 under Ministry of Chemicals & Fertilizers.","Covers 28 grades of P&K fertilizers including DAP."],
+    ["Schemes","What is the full form of NAVYA 2.0, jointly launched by MWCD and MSDE in Haridwar?",["Nurturing Aspirations through Vocational Training for Young Women and Adolescent Girls","National Alliance for Vocational Youth Advancement","New Action Venture for Young Aspirants","Nari Atmanirbharta via Youth Apprenticeship"],0,"Pilot launched June 24, 2025 in Sonbhadra, UP.","MWCD: Women & Child Dev • MSDE: Skill Dev & Entrepreneurship."],
+    ["Schemes","What does FTSCs stand for in the Centrally Sponsored Scheme extended from 2026 to 2031 with ₹3,788.04 crore outlay?",["Fast Track Special Courts","Federal Tribunal & Special Commissions","Fast Trial Sessions Courts","Fast Track State Councils"],0,"Includes exclusive POCSO Courts.","Operational since 02.10.2019 • Central share funded from Nirbhaya Fund."],
+    ["Schemes","What is the full form of DDWS, which launched the 'Swachh Shauchalay – Garimamay Bhavishya' (SSGB) campaign?",["Department of Drinking Water and Sanitation","Directorate of Domestic Water Supply","Department of District Welfare & Sanitation","Division of Digital Water Services"],0,"Under Ministry of Jal Shakti & SBM(G).","Launched on World Toilet Day (19 Nov 2026)."],
+    ["Polity","The Constitution (132nd Amendment) Bill, 2026 proposes increasing the maximum strength of the Lok Sabha under Article 81 from 550 to:",["850","750","800","900"],0,"Also raises State Assembly max strength from 500 to 650 (Art 170).","Extends seat freeze till first Census after 2051 • Enables 33% women's reservation (106th Amend Act, 2023)."],
+    ["Polity","Which Constitutional Article empowers the President to summon and prorogue each House of Parliament?",["Article 85","Article 81","Article 108","Article 123"],0,"Gap between two sessions cannot exceed 6 months.","Adjournment sine die: presiding officer • Prorogation: President."],
+    ["Polity","Which Article was used by the Uttar Pradesh Cabinet to promulgate the UP Panchayati Raj (Amendment) Ordinance, 2026?",["Article 213","Article 123","Article 243","Article 356"],0,"Art 213: Governor's ordinance-making power.","Art 123: President's ordinance-making power at Centre."],
+    ["Polity","Under the Legal Services Authorities Act, 1987 (marked on 9 Nov), which Article mandates the State to provide free legal aid?",["Article 39A","Article 44","Article 40","Article 32"],0,"Added by 42nd Amendment Act, 1976.","Part IV (DPSP) • Art 14: equality before law • Art 22(1): right to legal counsel."],
+    ["Polity","Audit Diwas (16 Nov) celebrates the office of the CAG, provided under which Article of the Constitution?",["Article 148","Article 280","Article 324","Article 165"],0,"CAG: Comptroller & Auditor General. Current CAG: K. Sanjay Murthy.","Tenure: 6 yrs or 65 yrs age • Removal: same as SC Judge."],
+    ["Defence","What is the full form of ASW-SWC, exemplified by the newly inducted indigenous warship 'INS Amini'?",["Anti-Submarine Warfare Shallow Water Craft","Automated Surface Weapon & Submarine Carrier","Advanced Sea Warfare Surveillance Vessel","All-Weather Ship for Coastal Security"],0,"Built by GRSE, Kolkata.","Arnala-class (replacing Abhay-class corvettes)."],
+    ["Defence","What does NGD stand for under Project 18A (₹80,000 crore), approved by the DAC?",["Next-Generation Destroyer","Naval Guided Drone","National Guard Destroyer","New Generation Dockyard"],0,"DAC: Defence Acquisition Council.","Successor to Visakhapatnam-class (P-15B) • Displacement >13,000 tonnes."],
+    ["Defence","Project 28A (₹53,866.50 crore) covers eight indigenously built warships known as NGCs. What does NGC stand for?",["Next Generation Corvettes","Naval Guided Cruisers","National Guard Carriers","New Generation Carriers"],0,"GRSE builds 5; GSL (Goa Shipyard Ltd) builds 3.","Corvettes are fast warships ranked below frigates."],
+    ["Defence","Exercise 'Sahayata Setu' (17–19 Nov 2026) was a multinational HADR exercise conducted by the IAF at:",["Jamnagar, Gujarat","Visakhapatnam, Andhra Pradesh","Jodhpur, Rajasthan","Sulur, Tamil Nadu"],0,"Conducted under HQ IDS (Headquarters Integrated Defence Staff).","IAF: Indian Air Force • HADR: Humanitarian Assistance & Disaster Relief."],
+    ["Defence","What was the name of the inaugural India–Myanmar bilateral tri-services HADR exercise concluded in Chennai?",["RAHAT MITRA","MITRA SHAKTI","IMBAX","SIMBEX"],0,"Held 5–6 Nov 2026.","Army, Navy, Air Force & Myanmar Defence Forces participated."],
+    ["Defence","'Bagheera AT1', tested at Pokhran Ranges, is an indigenously developed vehicle-mounted ATGM system built by:",["Adani Defence & Aerospace","DRDO","HAL","Bharat Dynamics Limited"],0,"ATGM: Anti-Tank Guided Missile. Range: up to 8 km.","Laser beam-riding guidance • Counters APS (Active Protection Systems)."],
+    ["Defence","India's fifth pan-India coastal defence exercise 'Sea Vigil-26' was conceptualised in 2018 after which event?",["26/11 Mumbai terror attacks","Kargil War","Pulwama attack","Uri attack"],0,"Coordinated by the Indian Navy across India's coastline & EEZ.","EEZ: Exclusive Economic Zone (200 nautical miles)."],
+    ["Science","Under the IndiaAI Mission, which indigenous 26.3-billion-parameter AI model covers all 22 scheduled Indian languages?",["EKA-1","Chariot-1","Dhir 2B","Krutrim-2"],0,"Developed by Soket Labs.","Dhir 2B/5B (ZenteiQ): offline use • Chariot-1 (11B MoE): LLM + TTS."],
+    ["Science","What is the full form of AERB, which cleared RAPP-8 (700 MWe PHWR in Rajasthan) for First Approach to Criticality?",["Atomic Energy Regulatory Board","Atomic Energy Research Bureau","All-India Energy Regulation Body","Alternative Energy Regulatory Board"],0,"PHWR: Pressurised Heavy Water Reactor. Operated by NPCIL.","Fuel: natural UO₂ • Moderator/coolant: Heavy water (D₂O)."],
+    ["Science","What is 'Pioxaniliprole', recently approved by CIBRC for rice, chilli, tomato and chana?",["India's first indigenously discovered insecticide molecule","India's first indigenous H5N1 vaccine","A new anti-malarial drug","An AI-based soil sensor"],0,"Developed by PI Industries Ltd (trade name: Pioxazon).","CIBRC: Central Insecticides Board and Registration Committee."],
+    ["Science","India's first indigenous H5N1 (Clade 2.3.2.1a) chicken vaccine was developed by ICAR-NIHSAD in which city?",["Bhopal","Hyderabad","Bengaluru","Pune"],0,"NIHSAD: National Institute of High Security Animal Diseases.","HPAI: Highly Pathogenic Avian Influenza (bird flu)."],
+    ["Science","Dr. Reddy's received tentative US FDA approval for 'Lenacapavir', a twice-yearly injectable drug for:",["HIV/AIDS prevention","Tuberculosis","Type-2 Diabetes","Malaria"],0,"First FDA-approved capsid inhibitor.","Targets HIV-1 p24 capsid protein."],
+    ["Science","What is 'PRAGYA' developed by Bengaluru-based Pranos Fusion?",["India's first private research tokamak (fusion prototype)","A reusable micro-satellite","A quantum computing chip","An indigenous 6G router"],0,"Commercial blueprint: PRANIK (target 2027).","Uses HTS (High-Temperature Superconducting) magnets (~20 Tesla)."],
+    ["Books","Who authored the 2026 memoir 'Without Fear or Favour'?",["Justice Sanjay Kishan Kaul","N. K. Singh","C. Raja Mohan","Javed Akhtar"],0,"Former SC judge; co-authored with Jay Vinayak Ojha.","Published by Juggernaut Books."],
+    ["Books","Who is the author of 'Endeavours: An Ensemble of My Life'?",["N. K. Singh","Shashi Tharoor","Raghuram Rajan","M. Venkaiah Naidu"],0,"Economist, policymaker & former 15th Finance Commission Chair.","Published by Juggernaut Books."],
+    ["Books","Sam Dalrymple won the Kamaladevi Chattopadhyay NIF Book Prize 2026 for which book?",["Shattered Lands","India Pivots to Europe","The Book Ghosts","The Fourth Girl"],0,"NIF: New India Foundation. Prize: ₹15 lakh.","Subtitle: Five Partitions and the Making of Modern Asia."],
+    ["Static GK","Which traditional Karbi folk dance of Assam set a Guinness World Record with 15,000+ artists performing at Diphu?",["Nimso Kerung","Bihu","Bagurumba","Sattriya"],0,"Organised by KAAC (Karbi Anglong Autonomous Council).","Performed during Karbi Chomangkan Festival."],
+    ["Static GK","The 50th 'Hundred Drums Wangala Festival' (Golden Jubilee) is the post-harvest thanksgiving festival of which tribe in Meghalaya?",["Garo","Khasi","Jaintia","Mizo"],0,"Honours Misi Saljong, the Sun God of fertility.","Held in West Garo Hills district, Meghalaya."],
+    ["Static GK","Soreng district in which state was notified as India's first Organic Fisheries Cluster under PMMSY?",["Sikkim","Assam","Kerala","Himachal Pradesh"],0,"PMMSY: Pradhan Mantri Matsya Sampada Yojana.","Launched Sept 2020 • Promotes Blue Revolution."],
+    ["Environment","Which financial hub in Gujarat became India's first MCR2030 'Resilience Hub' designated by UNDRR?",["GIFT City, Gandhinagar","Dholera SIR","Ahmedabad","Surat"],0,"MCR2030: Making Cities Resilient 2030.","UNDRR: UN Office for Disaster Risk Reduction."],
+    ["Environment","Three beaches in Maharashtra (Ladghar, Guhagar, Shrivardhan) earned Blue Flag certification, taking India's total to:",["22 beaches","12 beaches","18 beaches","25 beaches"],0,"Managed by Denmark-based FEE (Foundation for Environmental Education).","Voluntary eco-label for beaches, marinas & boats."],
+    ["Environment","Which country named the Bay of Bengal cyclone 'Murasu' (meaning traditional war drum in Tamil)?",["India","Sri Lanka","Iran","Maldives"],0,"Followed by Cyclone Akvan (Iran) & Kaani (Maldives).","Next in list: Ngamann (Myanmar), Sail (Oman)."],
+    ["International","Which three Indian manuscripts were inscribed on UNESCO's Memory of the World Asia-Pacific Regional Register in 2026?",["Mahabharata, Rajatarangini, and Arthashastra","Ramayana, Rigveda, and Manusmriti","Arthashastra, Panchatantra, and Abhijnanashakuntalam","Mahabharata, Bhagavad Gita, and Brihat Samhita"],0,"Rajatarangini (Kalhana, 12th c.) & Arthashastra (Kautilya).","India's total inscriptions in the Regional Register rose to 6."],
+    // --- 40 NEW EXAM-PROOF SSC QUESTIONS (STATES, ECONOMY, PERSONALITIES, INTL LEGAL) ---
+    // Personalities & Obituaries
+    ["Personalities","Padma Shri awardee Dr. Ashok Kumar Mahapatra, who passed away at 74, was renowned for leading the 2017 AIIMS surgery to separate which conjoined twins?",["Jaga and Balia","Sohna and Mohna","Veena and Vani","Farah and Saba"],0,"He was founding Director of AIIMS Bhubaneswar and former Head of Neurosurgery at AIIMS New Delhi.","Conferred Padma Shri in 2025 for medicine • Originally from Odisha."],
+    ["Personalities","Kartar Singh Sarabha, remembered on his martyrdom day (16 Nov), was executed at age 19 in 1915 for his role in which revolutionary movement?",["Ghadar Movement","Anushilan Samiti","Hindustan Socialist Republican Association","Kakori Conspiracy"],0,"The Ghadar Party was founded in 1913 by Sohan Singh Bhakna in North America.","Rowlatt Committee Report (1918) highlighted the threat posed by the Ghadar Movement."],
+    ["Personalities","Lala Lajpat Rai ('Lion of Punjab'), martyred on 17 Nov 1928 after protesting the Simon Commission, founded which society in 1921?",["Servants of the People Society","Servants of India Society","Brahmo Samaj","Satyashodhak Samaj"],0,"He also founded the Indian Home Rule League of America (1916) and 'The People' journal.","Books: Unhappy India, The Story of My Deportation • Part of Lal-Bal-Pal trio • INC President (Calcutta, 1920)."],
+    ["Personalities","India Post released a commemorative stamp on 13 Nov 2026 honouring Shri Ram Bux Singh as a pioneer of which technology?",["Biogas (Gobar Gas) technology","Solar thermal desalination","Drip irrigation","Micro-hydel turbines"],0,"He inaugurated one of India's earliest gobar gas plants at Sitapur, UP (1957).","Led Asia's first Gobar Gas Research Station at Ajitmal, UP • Book: Biogas Plant: Generating Methane from Organic Wastes."],
+    ["Personalities","Mahatma Jyotiba Phule, remembered on his death anniversary (28 Nov), founded the Satyashodhak Samaj in which year?",["1873","1828","1875","1857"],0,"He and Savitribai Phule opened India's first girls' school in 1848 in Pune.","Key works: Gulamgiri (1873), Shetkarayacha Aasud (1881) • Newspaper: Deenbandhu (1877)."],
+    ["Personalities","Sir Jagadish Chandra Bose (born 30 Nov 1858) invented which instrument to prove plants have life and respond to stimuli?",["Crescograph","Barograph","Seismograph","Spectrograph"],0,"First Asian with a US patent (1904) • Founded Bose Institute (1917), Kolkata.","Wrote Bengali sci-fi 'Niruddesher Kahini' (1896) • Lunar crater 'Bose Crater' named after him."],
+    ["Personalities","Lachit Diwas (24 Nov) honours Ahom commander Lachit Borphukan for defeating the Mughals in which 1671 battle?",["Battle of Saraighat","Battle of Panipat","Battle of Haldighati","Battle of Plassey"],0,"He defeated Mughal forces led by Raja Ramsingh-I in Assam.","Ahom dynasty ruled 1228–1826 AD • First capital: Charaideo • Charaideo Moidams are UNESCO World Heritage Sites."],
+    ["Personalities","National Milk Day (26 Nov) honours Dr. Verghese Kurien, who launched which world's largest dairy development programme on 13 Jan 1970?",["Operation Flood","Green Revolution","Blue Revolution","Golden Fibre Revolution"],0,"Born 26 Nov 1921 in Kozhikode, Kerala • Founded IRMA (Anand) & Amul.","India has been the world's largest milk producer since 1998 (~22–25% of global output)."],
+    ["Personalities","Dr. Amartya Sen (born 3 Nov 1933) won the 1998 Nobel Prize in Economic Sciences for his work on:",["Welfare economics and social choice theory","Game theory","Macroeconomic policy","Microfinance"],0,"Awarded Bharat Ratna in 1999 • Influenced by the 1943 Bengal Famine.","Books: Poverty and Famines (1981), Development as Freedom (1999), The Argumentative Indian (2005)."],
+    ["Personalities","C. V. Raman (born 7 Nov) became the first Asian physicist to win the Nobel Prize in Physics (1930) for discovering which effect in 1928?",["Raman Effect (scattering of light)","Photoelectric Effect","Zeeman Effect","Compton Effect"],0,"Awarded Bharat Ratna in 1954 • Founded Indian Journal of Physics & Indian Academy of Sciences.","National Science Day is celebrated every year on 28 February to mark this discovery."],
+
+    // States, Art, Festivals, Geography & GI Tags
+    ["States","Which high-altitude lake in Maharashtra was added to the 'Third 100 IUGS Geological Heritage Sites' list?",["Lonar Lake","Chilika Lake","Vembanad Lake","Loktak Lake"],0,"Located in Buldhana district • Only known saline impact crater lake in basaltic rock in the world.","Confirmed as meteorite impact crater via maskelynite glass • Water is ~7x saltier than seawater."],
+    ["States","Mawmluh Cave (Krem Mawmluh), recognised among the First 100 IUGS Geological Heritage Sites, is located in which state?",["Meghalaya","Assam","Sikkim","Nagaland"],0,"Located at Sohra in East Khasi Hills • 7.2 km long (4th longest in Indian subcontinent).","Known for stalagmite formations • First explored by Lt. Yule in 1844."],
+    ["States","India plans to build the world's highest railway station (~5,256 m) beneath which pass on the Bilaspur–Manali–Leh line?",["Tanglang La","Zoji La","Nathu La","Rohtang Pass"],0,"Would surpass China's Tanggula station (~5,068 m).","Namika La Pass ('Pillar of the Sky') lies in Ladakh's Zanskar Range on the Kargil–Leh highway."],
+    ["States","Delhi's first electric cruise service, inaugurated on the Yamuna at Sonia Vihar, is named:",["Namo Yamuna River Cruise Service","Yamuna Express Cruise","Atal River Safari","Ganga–Yamuna Metro Ferry"],0,"6 km designated route (35–45 mins) • Developed with IWAI, DDA, DTTDC & DJB.","IWAI: Inland Waterways Authority of India • Proposed fare: ₹500 (entry ₹50)."],
+    ["States","What is the name of the new weekly direct train service flagged off between Ayodhya (UP) and Janakpur Dham (Nepal)?",["Saryu–Kamala Express","Ramayana Express","Maitree Express","Janakpur–Ayodhya Mail"],0,"Covers 604 km through Uttar Pradesh and Bihar.","Flagged off jointly by PM Narendra Modi and Nepal PM Balendra Shah."],
+    ["States","Which district in Uttar Pradesh achieved the top 'Surakshit' status in NACO's HIV/AIDS ranking?",["Varanasi","Lucknow","Kanpur","Prayagraj"],0,"Achieved all 3 HIV-control targets (previously 'Saksham').","NACO's 3 tiers: Sangharshsheel (1 target), Saksham (2 targets), Surakshit (all 3 targets)."],
+    ["States","Which state became the first in India to introduce a Silt Management Policy under the 'Nadi Sanjeevani' initiative?",["Bihar","Uttar Pradesh","Assam","West Bengal"],0,"Uses river silt (Ganga, Kosi, Gandak, Bagmati) for National Highway construction.","Ranivas Mound (near Kesariya Stupa, East Champaran) declared monument of national importance."],
+    ["States","Which state's government introduced the 'NIPUN App' for foundational reading, writing and numeracy by Class III?",["Odisha","Chhattisgarh","Jharkhand","Madhya Pradesh"],0,"Supports the Nipun Odisha mission • Free Android app launched in Bhubaneswar.","Bali Jatra in Cuttack commemorates ancient Odia sailors (Sadhabas) sailing to Bali, Java, Sumatra."],
+    ["States","Which became the first IIT in India to offer postgraduate medical degree programmes accredited by the NMC?",["IIT Kharagpur","IIT Delhi","IIT Madras","IIT Bombay"],0,"NMC: National Medical Commission.","West Bengal Assembly tabled a proposal to rename the state as 'Paschim Banga'."],
+    ["States","Which city will host the 19th Pravasi Bharatiya Divas Convention (7–9 Jan 2027)?",["Kolkata","Bhubaneswar","Indore","Bengaluru"],0,"Theme: 'Return to Roots: Reigniting the Diaspora Connect with Bharat'.","Includes a dedicated Youth Pravasi Bharatiya Divas segment."],
+    ["States","Which police station in Hyderabad is set to become India's first AI-powered police station?",["Panjagutta Police Station","Banjara Hills Police Station","Madhapur Police Station","Charminar Police Station"],0,"Pilot launched in Dec 2026.","Telangana also hosted Bharat Summit 2026 in Hyderabad (70+ countries)."],
+    ["States","Which district in Kerala is scheduled to be declared India's first e-waste-free district?",["Wayanad","Kozhikode","Ernakulam","Thiruvananthapuram"],0,"Wayanad also hosts India's first Mountain Ecology Congress (Processual Mountains 2026) at KVASU, Pookode.","11 December is observed as International Mountain Day."],
+    ["States","Where was India's first dedicated Human Metabolic Chamber Facility inaugurated?",["CMC Vellore (Tamil Nadu)","AIIMS New Delhi","NIMHANS Bengaluru","PGIMER Chandigarh"],0,"Jointly established by TIFR and CMC Vellore.","Measures O₂ consumption & CO₂ production over 24+ hrs to study diabetes, obesity & nutrition."],
+    ["States","Which state is setting up India's first public-sector proton beam therapy centre (at GMCH Guwahati)?",["Assam","Maharashtra","Tamil Nadu","Karnataka"],0,"MoU with Belgium's IBA Particles • ₹315 cr World Bank loan + ₹285 cr Assam share.","India's 3rd proton facility overall (after Tata Cancer Mumbai & Apollo Chennai)."],
+    ["States","The 27th Hornbill Festival (1–10 Dec 2026), the 'Festival of Festivals', is held at Naga Heritage Village in:",["Kisama, Nagaland","Aizawl, Mizoram","Imphal, Manipur","Shillong, Meghalaya"],0,"Launched in Dec 2000 by Nagaland Govt.","Great Hornbill: IUCN Vulnerable • WPA 1972 Schedule I • State bird of Arunachal Pradesh & Kerala."],
+    ["States","Which traditional textile craft from Nirona village (Kutch, Gujarat), using heated castor oil and a metal stylus, was gifted to the Thai PM?",["Rogan Art","Pichwai Painting","Bandhani","Patola"],0,"'Rogan' is Persian for oil-based • Practised by the Khatri community for ~300 years.","PM Modi also gifted Golden Pichwai (Nathdwara, RJ) to Trump & Jaipur Blue Pottery to Albanese."],
+    ["States","The 'Tangail Saree of Bengal', whose GI registration was challenged by Bangladesh, was inscribed on UNESCO's Intangible Cultural Heritage list in Dec 2025 for:",["Bangladesh","India","Both India and Bangladesh","West Bengal"],0,"Granted Indian GI tag on 2 Jan 2024 in Chennai.","Characterised by fine cotton body, 'buti' motifs & starched crisp texture."],
+    ["States","The 11,200-MW Siang Upper Multipurpose Project (SUMP) in Arunachal Pradesh is on the upper course of which river?",["Brahmaputra","Subansiri","Lohit","Teesta"],0,"Originates in Tibet as Yarlung Tsangpo; enters Arunachal as Siang/Dihang.","Planned in response to China's 60-GW Medog Hydropower Project."],
+    ["States","Which state's government scrapped its 25-year-old two-child policy for government employees citing declining birth rates?",["Madhya Pradesh","Rajasthan","Odisha","Gujarat"],0,"Introduced in 2001 • Scrapped in Nov 2026.","MP also hosted the 74th Mahabodhi Festival at Sanchi Stupa (UNESCO site since 1989)."],
+    ["States","The 50th Simhastha Maha Kumbh (2026–28) began with flag-hoisting at Ramkund and Trimbakeshwar in:",["Nashik, Maharashtra","Ujjain, Madhya Pradesh","Haridwar, Uttarakhand","Prayagraj, Uttar Pradesh"],0,"Held every 12 years when Jupiter enters Leo (Simha).","Main bathing dates (Amrut Snans) are in Aug–Sept 2027."],
+
+    // Economy, Banking, Trade & Notifications
+    ["Economy","What was the theme of the 45th India International Trade Fair (IITF) 2026 held at Bharat Mandapam, New Delhi?",["Vikas aur Virasat","Vasudhaiva Kutumbakam","Atmanirbhar Bharat","Vocal for Local"],0,"Organised by ITPO (14–27 Nov 2026).","Partner States: Bihar, Maharashtra, Rajasthan, UP • Focus States: Assam, Delhi, Jharkhand, WB."],
+    ["Economy","Which state won the Gold Medal in the States & UTs category at the 45th IITF 2026?",["Tamil Nadu","Kerala","Punjab","Maharashtra"],0,"Silver: Kerala • Bronze: MP & Tripura • Ministries Gold: Ministry of MSME.","PSUs/PSBs Gold: PNB • Foreign Sector Gold: Türkiye."],
+    ["Economy","The DGFT recently prohibited the export of 'Lithium-Ion Battery Black Mass' (ITC(HS) Code 85491400). What does DGFT stand for?",["Directorate General of Foreign Trade","Directorate of Global Financial Transactions","Department of Goods & Foreign Tariffs","Development Group for Foreign Trade"],0,"Black Mass is a powder from spent Li-ion batteries rich in lithium, cobalt & nickel.","Supports ₹1,500 cr incentive scheme under National Critical Mineral Mission."],
+    ["Economy","Under the revised Maritime Flag Rules (replacing 1961 rules) issued under the Merchant Shipping Act, 2025, Indian merchant ships must fly which ensign?",["Red Ensign","Blue Ensign","White Ensign","Green Ensign"],0,"Ratio 3:2 (Flag Code of India, 2002).","Government-owned vessels & MoD-exclusive merchant vessels fly the Blue Ensign."],
+    ["Economy","What is the full form of PANI, the proposed undersea optical fibre cable project to connect eight Andaman & Nicobar islands?",["Port Alternative Network for Islands","Pacific-Andaman Network Initiative","Peninsular Andaman Node Infrastructure","Public Access Network for Islands"],0,"Connects Diglipur, Mayabunder, Shaheed Dweep, Chowra, Teressa, Katchal, Nancowry & Little Nicobar.","Also expands 4G mobile services to 87 uncovered villages."],
+
+    // International & Legal Snippets
+    ["International","Which UN peacekeeping mission in Western Sahara ended after 35 years when the UNSC failed to renew its mandate?",["MINURSO","UNIFIL","MONUSCO","UNMISS"],0,"MINURSO: UN Mission for the Referendum in Western Sahara (est. 1991, HQ: Laayoune).","Western Sahara borders Morocco (N), Algeria (NE), Mauritania (E/S) & Atlantic Ocean."],
+    ["International","Which UN court ruled Myanmar guilty of committing genocide against its Rohingya minority—the first such verdict against a state?",["International Court of Justice (ICJ)","International Criminal Court (ICC)","Permanent Court of Arbitration","UN Human Rights Council"],0,"ICJ resolves disputes between nations (HQ: The Hague, Netherlands).","ICC (Rome Statute, 2002) tries individuals; Tajikistan recently became 4th country to start withdrawing."],
+    ["International","Which country joined the International Solar Alliance (ISA) as its 116th member?",["The Bahamas","Fiji","Nepal","Uruguay"],0,"ISA was launched jointly by India & France at COP21 (Paris, 2015).","HQ: Gurugram, Haryana."],
+    ["International","Where was the First SCO Civilisational Dialogue Forum hosted, featuring the 'Astitva' cultural walkthrough?",["Purana Qila, New Delhi","Red Fort, New Delhi","Tianjin, China","Islamabad, Pakistan"],0,"Proposed by PM Modi at SCO Tianjin Summit (Sept 2025).","Pakistan is Chair of SCO Council of Heads of State for 2026–27 • SCO has 10 members (Belarus joined 2024)."],
+    ["International","Which two words were named 2026 Word of the Year by Collins Dictionary and Cambridge Dictionary respectively?",["Mogging (Collins) & Human (Cambridge)","Rizz (Collins) & AI (Cambridge)","Slop (Collins) & Authentic (Cambridge)","Ghost (Collins) & Digital (Cambridge)"],0,"'Mogging' = to outshine/upstage someone • 'Human' = renewed emphasis amid rising AI use.","Other Collins entries: carspreading, fricy, ghost jobs, friendslop."]
+  ]
+}];
+
+const MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], L = "ABCD", root = document.documentElement;
+const $ = s => document.querySelector(s), app = $("#app");
+const LS = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const SS = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const byId = id => MAGS.find(m => m.id === id);
+const topicsOf = m => [...new Set(m.qs.map(q => q[0]))];
+const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+let S = { mag: null, topics: new Set(), mode: "practice", run: null };
+let ST = {};
+try { ST = JSON.parse(LS("ca2") || "{}"); } catch {}
+
+function getStreak() {
+  try {
+    const d = JSON.parse(LS("ca_streak") || '{"c":0,"last":""}');
+    return d.c || 0;
+  } catch { return 0; }
+}
+function bumpStreak() {
+  const today = new Date().toISOString().slice(0, 10);
+  try {
+    const d = JSON.parse(LS("ca_streak") || '{"c":0,"last":""}');
+    if (d.last === today) return;
+    const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    d.c = d.last === yest ? d.c + 1 : 1;
+    d.last = today;
+    SS("ca_streak", JSON.stringify(d));
+  } catch {}
+}
+
+const stat = id => ST[id] || { n: 0, cs: 0, ns: 0, best: null };
+function record(id, sc, N) {
+  const s = stat(id);
+  s.n++; s.cs += sc; s.ns += N;
+  if (!s.best || sc / N > s.best[0] / s.best[1]) s.best = [sc, N];
+  ST[id] = s; SS("ca2", JSON.stringify(ST));
+  bumpStreak();
+}
+
+if (LS("theme")) root.dataset.theme = LS("theme");
+function toggleTheme() {
+  const d = root.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
+  root.dataset.theme = d === "dark" ? "light" : "dark";
+  SS("theme", root.dataset.theme);
+}
+function nav(h) { if (location.hash.slice(1) === h) route(); else location.hash = h; }
+function route() {
+  const h = location.hash.slice(1);
+  const m = h.startsWith("m-") && byId(h.slice(2));
+  S.run = null; window.scrollTo(0, 0);
+  m ? month(m) : home();
+}
+addEventListener("hashchange", route);
+
+function renderStaticGK(gk, open) {
+  if (!gk) return "";
+  if (open) return `<div class="gk-box"><b>📌 Related Static GK</b>${gk}</div>`;
+  return `<details class="gk-det"><summary>▸ View Static GK Capsule</summary><div class="gk-box"><b>📌 Related Static GK</b>${gk}</div></details>`;
+}
+
+function openCheatSheet() {
+  const bg = document.createElement("div");
+  bg.className = "modal-bg";
+  bg.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-label="Full Forms Cheat Sheet">
+    <div class="modal-head"><h3>⚡ High-Yield Full Forms (Nov 2026)</h3><button class="x" id="cm" aria-label="Close">✕</button></div>
+    <table class="ff-table"><thead><tr><th>Acronym</th><th>Full Form</th><th>SSC Context</th></tr></thead>
+    <tbody>${FULL_FORMS.map(([a,f,c]) => `<tr><td><b>${a}</b></td><td>${f}</td><td>${c}</td></tr>`).join("")}</tbody></table>
+  </div>`;
+  document.body.appendChild(bg);
+  bg.onclick = e => { if (e.target === bg || e.target.closest("#cm")) bg.remove(); };
+}
+
+function fireConfetti() {
+  const cols = ["#3746d4", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6"];
+  for (let i = 0; i < 40; i++) {
+    const el = document.createElement("i");
+    el.className = "confetti";
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.background = cols[i % cols.length];
+    el.style.animationDelay = (Math.random() * 0.5) + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2700);
+  }
+}
+
+function card(m) {
+  const s = stat(m.id), p = s.best ? Math.round((s.best[0] / s.best[1]) * 100) : 0;
+  const status = !s.best ? ["Not Started", ""] : p >= 85 ? ["Mastered", "done"] : ["In Progress", "prog"];
+  return `<button class="mc" data-m="${m.id}">
+    <span class="stub">${MN[+m.id.slice(5,7)-1]}</span>
+    <span class="mt"><b>${m.title}</b><small>${m.qs.length} questions · ${topicsOf(m).length} topics</small></span>
+    <span class="badge ${status[1]}">${status[0]}</span>
+    <div class="prog-wrap">
+      <div class="prog-meta"><span>${s.best ? `Best ${s.best[0]}/${s.best[1]}` : "Tap to start"}</span><span>${p}%</span></div>
+      <div class="bar"><i style="width:${p}%"></i></div>
+    </div>
+  </button>`;
+}
+
+function home() {
+  let n = 0, c = 0, a = 0, bestPct = 0, mastered = 0;
+  MAGS.forEach(m => {
+    const s = stat(m.id);
+    n += s.n; c += s.cs; a += s.ns;
+    if (s.best) {
+      const p = Math.round((s.best[0] / s.best[1]) * 100);
+      if (p > bestPct) bestPct = p;
+      if (p >= 85) mastered++;
+    }
+  });
+  const acc = a ? Math.round((c / a) * 100) : 0;
+  const ms = [...MAGS].sort((x, y) => x.id < y.id ? 1 : -1);
+  app.innerHTML = `
+    <div class="hero-card">
+      <div class="hero-top">
+        <div>
+          <span class="streak-pill">🔥 ${getStreak()} Day Streak</span>
+          <h1 style="margin-top:8px">SSC Current Affairs</h1>
+          <p>Monthly MCQs, Static GK capsules & full-form drills</p>
+        </div>
+        <button class="icon-btn" id="th" aria-label="Toggle theme">${root.dataset.theme === "dark" ? "☀️" : "🌙"}</button>
+      </div>
+      <div class="hero-actions">
+        <button class="hbtn" id="latest">Start ${ms[0].title} (${ms[0].qs.length})</button>
+        <button class="hbtn ghost" id="ff">📖 Full Forms</button>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box"><b>${n}</b><span>Quizzes</span></div>
+      <div class="stat-box"><b>${acc}%</b><span>Accuracy</span></div>
+      <div class="stat-box"><b>${bestPct}%</b><span>Best Score</span></div>
+      <div class="stat-box"><b>${mastered}/${MAGS.length}</b><span>Mastered</span></div>
+    </div>
+    <h2>Monthly Magazines</h2>
+    ${ms.map(card).join("")}
+  `;
+  app.onclick = e => {
+    const b = e.target.closest("[data-m]");
+    if (b) nav("m-" + b.dataset.m);
+    else if (e.target.closest("#th")) { toggleTheme(); home(); }
+    else if (e.target.closest("#latest")) nav("m-" + ms[0].id);
+    else if (e.target.closest("#ff")) openCheatSheet();
+  };
+}
+
+function month(m) {
+  if (S.mag !== m.id) { S.mag = m.id; S.topics = new Set(); }
+  const T = topicsOf(m), s = stat(m.id);
+  const act = S.topics.size ? S.topics : new Set(T);
+  const n = m.qs.filter(q => act.has(q[0])).length;
+  app.innerHTML = `
+    <button class="back" id="bk">‹ All months</button>
+    <div class="setup-head">
+      <div><h1>${m.title}</h1><p class="sub">${m.src}${s.best ? ` · Best ${s.best[0]}/${s.best[1]}` : ""}</p></div>
+      <button class="sm-btn" id="ff">⚡ Full Forms (${FULL_FORMS.length})</button>
+    </div>
+    <h2>Topics (${T.length} divisions)</h2>
+    <div class="topic-card">
+      <div class="row">
+        <button class="chip" data-t="*" aria-pressed="${!S.topics.size}">All <span class="ct">${m.qs.length}</span></button>
+        ${T.map(t => `<button class="chip" data-t="${t}" aria-pressed="${S.topics.has(t)}"><i class="dot" style="background:${TOPIC_COLORS[t] || "#64748b"}"></i>${t} <span class="ct">${m.qs.filter(q => q[0] === t).length}</span></button>`).join("")}
+      </div>
+    </div>
+    <h2>Mode</h2>
+    <div class="seg">
+      <button data-o="practice" aria-pressed="${S.mode === "practice"}">Practice<small>Instant answer, explanation & Static GK</small></button>
+      <button data-o="test" aria-pressed="${S.mode === "test"}">Test<small>Simulates SSC exam (+2 / -0.5 marking)</small></button>
+    </div>
+    <div class="dock"><div class="dk"><button class="btn" id="go">Start quiz · ${n} questions</button></div></div>
+  `;
+  app.onclick = e => {
+    const t = e.target.closest("[data-t]"), o = e.target.closest("[data-o]");
+    if (e.target.closest("#bk")) nav("home");
+    else if (e.target.closest("#ff")) openCheatSheet();
+    else if (t) {
+      const k = t.dataset.t;
+      if (k === "*") S.topics.clear();
+      else S.topics.has(k) ? S.topics.delete(k) : S.topics.add(k);
+      month(m);
+    } else if (o) { S.mode = o.dataset.o; month(m); }
+    else if (e.target.closest("#go")) start(m.qs.filter(q => act.has(q[0])));
+  };
+}
+
+function start(qs, mk) {
+  S.run = {
+    src: qs, mk, i: 0, leave: false, runStreak: 0,
+    list: shuf(qs).map(q => {
+      const o = shuf(q[2].map((t, idx) => ({ t, c: idx === q[3] })));
+      return { raw: q, tp: q[0], q: q[1], o, a: o.findIndex(y => y.c), e: q[4], gk: q[5] || "", p: null };
+    })
+  };
+  window.scrollTo(0, 0); quiz();
+}
+
+function quiz() {
+  const r = S.run, x = r.list[r.i], N = r.list.length;
+  const prac = S.mode === "practice", locked = prac && x.p !== null, last = r.i === N - 1;
+  app.innerHTML = `
+    <header class="qh">
+      <button class="x" id="ex" aria-label="Leave quiz">✕</button>
+      <div class="bar"><i style="width:${((r.i + (locked ? 1 : 0)) / N) * 100}%"></i></div>
+      <span class="cnt">${r.i + 1}/${N}</span>
+    </header>
+    ${r.leave ? `<div class="warn-card"><b>Leave this quiz?</b> Progress will be lost.<div class="row"><button class="btn alt" id="st">Keep going</button><button class="btn" id="lv">Leave</button></div></div>` : ""}
+    <div class="q-meta">
+      <span class="tp"><i class="dot" style="background:${TOPIC_COLORS[x.tp] || "#3746d4"};width:8px;height:8px;border-radius:50%;display:inline-block"></i>${x.tp}</span>
+      ${prac && r.runStreak >= 2 ? `<span class="live-streak">🔥 ${r.runStreak} in a row!</span>` : ""}
+    </div>
+    <div class="q-card"><p class="q">${x.q}</p></div>
+    ${x.o.map((o, i) => `<button class="opt ${locked ? (i === x.a ? "ok" : i === x.p ? "no" : "") : (i === x.p ? "sel" : "")}" data-i="${i}" ${locked ? "disabled" : ""}><span class="bub">${L[i]}</span><span>${o.t}</span></button>`).join("")}
+    ${locked ? `<div class="fb ${x.p === x.a ? "good" : "bad"}"><b class="${x.p === x.a ? "g" : "r"}">${x.p === x.a ? "Correct!" : "Incorrect. Answer: " + L[x.a] + "."}</b> ${x.e}${renderStaticGK(x.gk, true)}</div>` : ""}
+    <p class="kbd-hint">Keys: A–D / 1–4 to answer · Enter / → Next · ← Prev</p>
+    <div class="dock"><div class="dk">
+      <button class="btn alt" id="pv" ${r.i ? "" : "disabled"}>Previous</button>
+      <button class="btn w2" id="nx" ${prac && x.p === null ? "disabled" : ""}>${last ? "Finish" : (!prac && x.p === null ? "Skip" : "Next")}</button>
+    </div></div>
+  `;
+  app.onclick = e => {
+    const b = e.target.closest(".opt");
+    if (!b || locked) return;
+    x.p = +b.dataset.i;
+    if (prac) r.runStreak = (x.p === x.a) ? r.runStreak + 1 : 0;
+    quiz();
+  };
+  $("#ex").onclick = () => { r.leave = true; quiz(); };
+  if (r.leave) {
+    $("#st").onclick = () => { r.leave = false; quiz(); };
+    $("#lv").onclick = () => nav("m-" + S.mag);
+  }
+  $("#pv").onclick = () => { r.i--; window.scrollTo(0, 0); quiz(); };
+  $("#nx").onclick = () => { if (last) result(); else { r.i++; window.scrollTo(0, 0); quiz(); } };
+}
+
+document.addEventListener("keydown", e => {
+  if (!S.run || document.querySelector(".modal-bg")) return;
+  const r = S.run, x = r.list[r.i], prac = S.mode === "practice", locked = prac && x.p !== null, last = r.i === r.list.length - 1;
+  const k = e.key.toLowerCase();
+  if (!locked && ["a","b","c","d","1","2","3","4"].includes(k)) {
+    const idx = "abcd".includes(k) ? "abcd".indexOf(k) : +k - 1;
+    x.p = idx;
+    if (prac) r.runStreak = (x.p === x.a) ? r.runStreak + 1 : 0;
+    quiz();
+  } else if ((k === "enter" || k === "arrowright") && !(prac && x.p === null)) {
+    last ? result() : (r.i++, window.scrollTo(0, 0), quiz());
+  } else if (k === "arrowleft" && r.i > 0) {
+    r.i--; window.scrollTo(0, 0); quiz();
+  }
+});
+
+function result() {
+  const r = S.run, l = r.list, N = l.length;
+  const sc = l.filter(x => x.p === x.a).length;
+  const un = l.filter(x => x.p === null).length;
+  const wr = N - sc - un;
+  const pct = Math.round((sc / N) * 100);
+  const sscEst = (sc * 2 - wr * 0.5).toFixed(1);
+  const maxMarks = N * 2;
+  const by = {}, m = byId(S.mag);
+  let f = "all";
+  l.forEach(x => { (by[x.tp] = by[x.tp] || [0, 0])[1]++; if (x.p === x.a) by[x.tp][0]++; });
+  if (!r.mk) record(S.mag, sc, N);
+  if (pct >= 75) fireConfetti();
+  const st = x => x.p === null ? "skip" : x.p === x.a ? "ok" : "no";
+  const lab = { ok: "Correct", no: "Incorrect", skip: "Skipped" };
+
+  const paint = () => {
+    $("#rv").innerHTML = `<div class="row" style="margin-bottom:8px">${[["all","All",N],["no","Incorrect",wr],["skip","Skipped",un]].map(([k,t,c]) => `<button class="chip" data-f="${k}" aria-pressed="${f === k}">${t} <span class="ct">${c}</span></button>`).join("")}</div>` +
+      l.map((x, i) => [x, i]).filter(([x]) => f === "all" || st(x) === f).map(([x, i]) => `
+        <article class="rv ${st(x)}">
+          <b class="tag">${lab[st(x)]} · ${x.tp}</b>
+          <p><b>${i + 1}.</b> ${x.q}</p>
+          ${st(x) === "ok" ? `<p class="g">✓ ${x.o[x.a].t}</p>` : `${x.p === null ? "" : `<p class="r">✗ Your answer: ${x.o[x.p].t}</p>`}<p class="g">✓ Correct: ${x.o[x.a].t}</p>`}
+          <p class="ex">${x.e}</p>
+          ${renderStaticGK(x.gk, false)}
+        </article>`).join("");
+  };
+
+  app.innerHTML = `
+    <h1>${r.mk ? "Mistakes Practice" : "Your Result"}</h1>
+    <p class="sub">${m.title}</p>
+    <div class="res-hero">
+      <svg class="ring" viewBox="0 0 120 120">
+        <circle class="rt" cx="60" cy="60" r="52"/>
+        <circle class="rf" cx="60" cy="60" r="52" transform="rotate(-90 60 60)" style="stroke-dasharray:326.7;stroke-dashoffset:${(326.7*(1-pct/100)).toFixed(1)}"/>
+        <text x="60" y="67" text-anchor="middle">${pct}%</text>
+      </svg>
+      <div>
+        <div class="sc">${sc}<small> / ${N}</small></div>
+        <div class="sub" style="margin:2px 0 0">answers correct</div>
+        <span class="ssc-est">SSC CGL Est: ${sscEst} / ${maxMarks} (+2 / -0.5)</span>
+      </div>
+    </div>
+    <div class="tri">
+      <div class="g"><b>${sc}</b>Correct</div>
+      <div class="r"><b>${wr}</b>Incorrect</div>
+      <div><b>${un}</b>Skipped</div>
+    </div>
+    <h2>By Topic</h2>
+    ${Object.entries(by).sort((a,b) => a[1][0]/a[1][1] - b[1][0]/b[1][1]).map(([t,v]) => `
+      <div class="tb"><span>${t}</span><div class="bar"><i style="width:${(v[0]/v[1])*100}%;background:${TOPIC_COLORS[t] || "var(--ac)"}"></i></div><b>${v[0]}/${v[1]}</b></div>`).join("")}
+    <div class="acts">
+      ${wr + un ? `<button class="btn" id="mk">Practice ${wr + un} mistakes</button><button class="btn alt" id="rt">Retry this set</button>` : `<button class="btn" id="rt">Retry this set</button>`}
+      <div class="lk"><button class="back" id="bm">‹ ${m.title}</button><button class="back" id="am">All months</button></div>
+    </div>
+    <h2>Review & Static GK</h2>
+    <div id="rv"></div>
+  `;
+  paint(); window.scrollTo(0, 0);
+  app.onclick = e => {
+    const c = e.target.closest("[data-f]"), b = e.target.closest("button");
+    if (c) { f = c.dataset.f; paint(); return; }
+    const id = b && b.id;
+    if (id === "rt") start(r.src, r.mk);
+    else if (id === "mk") start(l.filter(x => x.p !== x.a).map(x => x.raw), true);
+    else if (id === "bm") nav("m-" + S.mag);
+    else if (id === "am") nav("home");
+  };
+}
+
+route();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
+</script>
+</body>
+</html>
